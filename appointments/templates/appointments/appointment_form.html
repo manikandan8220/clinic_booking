@@ -1,0 +1,46 @@
+{% extends 'appointments/base.html' %}
+{% block content %}
+<h2>Book Appointment</h2>
+<form id="bookForm">
+  <div class="mb-3">
+    <label class="form-label">Doctor ID</label>
+    <input id="doctor_id" class="form-control" />
+  </div>
+  <div class="mb-3">
+    <label class="form-label">When (YYYY-MM-DDTHH:MM:SSZ)</label>
+    <input id="scheduled_time" class="form-control" />
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Reason</label>
+    <textarea id="reason" class="form-control"></textarea>
+  </div>
+  <button class="btn btn-primary" type="submit">Book</button>
+</form>
+
+<script>
+  document.getElementById('bookForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const token = prompt('Paste your token here (patients use token auth)');
+    const data = {
+      doctor_id: document.getElementById('doctor_id').value,
+      scheduled_time: document.getElementById('scheduled_time').value,
+      reason: document.getElementById('reason').value,
+    };
+    const resp = await fetch('/api/appointments/', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Token ' + token,
+      },
+      body: JSON.stringify(data),
+    });
+    if (resp.ok) {
+      alert('Booked!');
+      window.location.href = '/';
+    } else {
+      const j = await resp.json();
+      alert('Error: ' + JSON.stringify(j));
+    }
+  });
+</script>
+{% endblock %}

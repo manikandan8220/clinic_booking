@@ -1,0 +1,10 @@
+{% extends 'appointments/base.html' %}
+{% block content %}
+
+<h2>Patient Dashboard</h2>
+<p>Book appointment</p>
+<a class="btn btn-primary" href="/appointments/book/">Book Appointment</a>
+<hr>
+<h4>Your appointments</h4>
+{% include 'appointments/appointment_list.html' %}
+{% endblock %}
